@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>PrimeGadget EU — stav projektu</h1>
-<p class="meta"><strong>Poslední aktualizace:</strong> 21. 12. 2026 21:38:35 (Europe/Prague)</p>
+<p class="meta"><strong>Poslední aktualizace:</strong> 21. 12. 2026 23:00:53 (Europe/Prague)</p>
 <pre>## NEŽ ZAČNEŠ HLEDAT
 **VŽDY nejdřív `memory/JAK-PRACUJEME.md` + `memory/DALSI-KROKY.md`** (rychlá vrstva 0, extrémně krátké). Podle typu úkolu pak `memory/INDEX.md` → příslušný tematický soubor (vrstva 1 mapa podle frekvence / vrstva 2 tematické moduly). Teprve pak — pokud to nestačí — stručná **MAPA PROJEKTU** níže, plná mapa `memory/mapa-projektu.md` a zbytek `CLAUDE.md`. Archiv (`memory/archiv-*.md`) čti jen na explicitní dotaz na historii. Když vytvoříš nový důležitý soubor, doplň ho do plné mapy `memory/mapa-projektu.md` (do stručné mapy níže jen když jde o často používané místo).
 
@@ -52,7 +52,7 @@ Jen nejčastější místa, cesty od kořene `src/`. **Plná mapa všech soubor�
 - **Pokladna, košík, účet**: `pages/Checkout.tsx`, `context/CartContext.tsx`, `pages/MyOrders.tsx`, `pages/Account.tsx`, `components/auth/AuthModal.tsx` + `context/AuthContext.tsx`.
 - **Recenze**: `components/reviews/` + `hooks/useReviews.ts`.
 - **Ceny**: `lib/pricing.ts` (web) a `supabase/functions/_shared/orderPricing.ts` (objednávka) — jediná místa výpočtu.
-- **Edge Functions**: `supabase/functions/` (`create-payment*/`, `stripe-webhook/`, `send-email/`, `generate-invoice/`, `product-feed/`); nasazení přes Supabase MCP na `obujmjhlxbbsztfivros`.
+- **Edge Functions**: `supabase/functions/` (`create-payment*/`, `stripe-webhook/`, `send-email/`, `generate-invoice/`, `product-feed/`); nasazení VŽDY přes CLI (přihlášené od 21. 12. 2026, šetří tokeny — kód se neopisuje): `supabase functions deploy &lt;jméno…&gt; --project-ref obujmjhlxbbsztfivros --use-api` (verify_jwt bere z `supabase/config.toml`); MCP deploy jen nouzově.
 - **Překlady**: `i18n/locales/*.json` (14 jazyků) + `context/LocalizationContext.tsx`.
 - **Admin**: `pages/AdminDashboard.tsx`, `components/admin/`.
 - **Skripty a hooky**: `scripts/`, `.husky/`, `.claude/hooks/` (prerender, pojistky před commitem, zrcadlo nástěnky).
